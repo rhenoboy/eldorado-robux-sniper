@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Eldorado Robux Sniper</string>
+    <string name="channel_deals">New deals</string>
+    <string name="channel_drops">Price drops</string>
+    <string name="channel_status">Scanner status</string>
+    <string name="channel_status_description">Shown while live scanning is running</string>
+</resources>
