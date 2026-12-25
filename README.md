@@ -6,6 +6,15 @@ your target price. The default target is €0.00250 per Robux.
 The app never signs in, never asks for an Eldorado or Roblox password, and never buys anything. It is not
 affiliated with Eldorado or Roblox.
 
+## Download
+
+**[Download the app, version 1.0.1 (APK, 14 MB)](https://github.com/rhenoboy/eldorado-robux-sniper/raw/main/download/EldoradoRobuxSniper-1.0.1-debug.apk)** for Android 6.0 and later.
+
+Open the file on your phone and allow installing from that source. This is a debug build, signed with a temporary test
+key, so a later version may ask you to uninstall this one first.
+
+SHA-256: `b8963f3040a8cb8d417f3ecb19f449d6a413d3ab0d6c125899626de132ca6cbb`
+
 ## Read this first
 
 - **Eldorado's terms.** Section 5.1 of the [terms](https://www.eldorado.gg/terms-of-service) (read on 25 December 2026)
