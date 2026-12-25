@@ -30,7 +30,7 @@ class EldoradoClientTest {
         server.enqueue(ok(pageJson(entryJson())))
         assertEquals(1, (fetch() as FetchResult.Success).offers.size)
         val req = server.takeRequest()
-        assertEquals("/api/predefinedOffers/augmentedGame/offers", req.requestUrl!!.encodedPath)
+        assertEquals("/api/v1/currency-management/offers", req.requestUrl!!.encodedPath)
         assertEquals("70", req.requestUrl!!.queryParameter("gameId"))
         assertEquals("Currency", req.requestUrl!!.queryParameter("category"))
         assertEquals("1", req.requestUrl!!.queryParameter("pageIndex"))

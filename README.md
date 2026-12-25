@@ -11,8 +11,8 @@ affiliated with Eldorado or Roblox.
 - **Eldorado's terms.** Section 5.1 of the [terms](https://www.eldorado.gg/terms-of-service) (read on 25 December 2026)
   forbids systematically extracting content without permission. Repeated automatic checks may fall under that. The app
   explains this before the first start. Ask Eldorado for permission if you want to be sure.
-- **The market is far above the default target.** On 25 December 2026 the cheapest of 193 listings was €0.00404, and
-  the cheapest that did not ask for a Roblox login was €0.00446. At €0.00250 you may see no alerts for a long time.
+- **The market is above the default target.** On 25 December 2026 the cheapest of 146 listings was €0.00334, and the
+  next one was €0.00401. At €0.00250 you may see no alerts for a long time.
 - **"Cheapest" is not the whole price.** Eldorado adds a payment fee (published as 8% + $0.30). Roblox keeps 30% of
   game pass sales, and many sellers do not make up for it. The app shows both.
 - Buying Robux outside Roblox is against Roblox's terms and can put your account at risk.
@@ -75,7 +75,7 @@ The Android tests also render every screen to `app/build/screenshots`.
 | Database and settings | `app/.../data/` |
 | Screens (Jetpack Compose, Material 3) | `app/.../ui/` |
 
-**Data source.** `GET https://www.eldorado.gg/api/predefinedOffers/augmentedGame/offers`, the public address that
+**Data source.** `GET https://www.eldorado.gg/api/v1/currency-management/offers`, the public address that
 Eldorado's own Robux page uses. It is not officially documented and can change. Only the listing id, unit price and
 currency are required. Other missing fields are shown as "Not stated". If the format changes, the app says so and
 keeps the last prices marked with their age. Eldorado's official API is meant for sellers managing their own offers and orders.
@@ -87,7 +87,7 @@ payment fee in the comparison. Prices are exact decimals, so €0.0025001 never 
 **Alerts.** A listing alerts once, and again only at a lower price. That also holds after a restart or after clearing
 the history. Alerts are saved before they are shown, so a crash in between does not lose them.
 
-**Being a polite client.** Each scan is normally two requests, at most four. The interval is 2 minutes by default and 1 minute at the
+**Being a polite client.** Each scan is normally one or two requests, at most four. The interval is 2 minutes by default and 1 minute at the
 least. Errors double the wait, up to 30 minutes. `Retry-After` is always respected, also by CHECK NOW. The app identifies
 itself honestly, and stops after three refusals in a row. It does not try to get past blocks or CAPTCHA.
 
@@ -117,3 +117,9 @@ WorkManager adds the permission to restore the 15-minute check after a phone res
 The code is open source under the MIT licence, see `LICENSE`.
 
 The IBM Plex typeface is included under the SIL Open Font License, see `licenses/IBM-Plex-OFL.txt`.
+
+## Changes
+
+- **1.0.1**: listings now come from the address that Eldorado's site uses today. The older one gave outdated prices,
+  missed listings, and led to pages that no longer exist (404).
+- **1.0.0**: first version.

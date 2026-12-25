@@ -22,6 +22,9 @@ fun interface OfferSource {
 /**
  * Reads the public listing data that Eldorado's own Robux page loads, without signing in.
  *
+ * Eldorado still answers on an older address, `api/predefinedOffers/augmentedGame/offers`. Do not use it: it returns
+ * outdated prices and listings whose pages no longer exist.
+ *
  * The app identifies itself honestly. A refusal, rate limit or challenge is reported and never worked around.
  */
 class EldoradoClient(
@@ -73,7 +76,7 @@ class EldoradoClient(
 
     private suspend fun fetchPage(index: Int): PageResult {
         val url = baseUrl.newBuilder()
-            .addPathSegments("api/predefinedOffers/augmentedGame/offers")
+            .addPathSegments("api/v1/currency-management/offers")
             .addQueryParameter("gameId", ROBUX_GAME_ID)
             .addQueryParameter("category", "Currency")
             .addQueryParameter("pageIndex", index.toString())
